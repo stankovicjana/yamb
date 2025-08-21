@@ -33,11 +33,11 @@ public class PrijavaDK extends OpsteIzvrsenjeSO {
         if (korisnici.isEmpty()) {
             gto.setSignal(false);
             GenerickiTransferObjekat returnValue = new GenerickiTransferObjekat();
-            returnValue.korisnik = neuloKorisnik;
+            returnValue.gdo = neuloKorisnik;
             returnValue.signal = false;
             return returnValue;
         }
-        gto.korisnik = neuloKorisnik;
+        gto.gdo = neuloKorisnik;
         
         gto.signal = true;
         gto.setDK(korisnici.get(0));

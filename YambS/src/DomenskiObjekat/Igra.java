@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 /**
  *
@@ -21,14 +22,13 @@ public class Igra extends GeneralDObject implements Serializable {
     private Long id;
     private Long domacinId;
     private Long gostId;
-    private Integer poeniDomacin;
-    private Integer poeniGost;
     private StatusIgre status;
     private String createdAt;
     private String updatedAt;
     private String domacinIme;
     private String gostIme;
-
+   
+    
     public String getDomacinIme() {
         return domacinIme;
     }
@@ -47,7 +47,7 @@ public class Igra extends GeneralDObject implements Serializable {
 
     @Override
     public String getAtrValue() {
-        return domacinId + "," + gostId + "," + poeniDomacin + "," + poeniGost + ",'" + status.toString() + "','" + createdAt + "','" + updatedAt + "'";
+        return domacinId + "," + gostId + ",'" + status.toString() + "','" + createdAt + "','" + updatedAt + "'";
     }
 
     @Override
@@ -88,8 +88,6 @@ public class Igra extends GeneralDObject implements Serializable {
         i.setId(rs.getLong("id"));
         i.setDomacinId(rs.getLong("domacin_id"));
         i.setGostId(rs.getLong("gost_id"));
-        i.setPoeniDomacin(rs.getInt("poeni_Domacin"));
-        i.setPoeniGost(rs.getInt("poeni_Gost"));
         i.setStatus(StatusIgre.valueOf(rs.getString("status")));
         i.setCreatedAt(rs.getString("created_at"));
         i.setUpdatedAt(rs.getString("updated_at"));
@@ -101,7 +99,7 @@ public class Igra extends GeneralDObject implements Serializable {
 
     @Override
     public String columnsForInsert() {
-        return "(domacin_id,gost_id,poeni_domacin,poeni_gost,status,created_at,updated_at)";
+        return "(domacin_id,gost_id,status,created_at,updated_at)";
     }
 
     public enum StatusIgre {
@@ -120,8 +118,6 @@ public class Igra extends GeneralDObject implements Serializable {
         this.id = id;
         this.domacinId = domacinId;
         this.gostId = gostId;
-        this.poeniDomacin = poeniDomacin;
-        this.poeniGost = poeniGost;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -149,22 +145,6 @@ public class Igra extends GeneralDObject implements Serializable {
 
     public void setGostId(Long gostId) {
         this.gostId = gostId;
-    }
-
-    public Integer getPoeniDomacin() {
-        return poeniDomacin;
-    }
-
-    public void setPoeniDomacin(Integer poeniDomacin) {
-        this.poeniDomacin = poeniDomacin;
-    }
-
-    public Integer getPoeniGost() {
-        return poeniGost;
-    }
-
-    public void setPoeniGost(Integer poeniGost) {
-        this.poeniGost = poeniGost;
     }
 
     public StatusIgre getStatus() {

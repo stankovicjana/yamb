@@ -8,7 +8,6 @@ package SO;
 import DomenskiObjekat.GeneralDObject;
 import DomenskiObjekat.Igra;
 import DomenskiObjekat.Korisnik;
-import DomenskiObjekat.Partija;
 import TransferObjekat.GenerickiTransferObjekat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -32,11 +31,8 @@ public class ZapocniIgru extends OpsteIzvrsenjeSO {
     public GenerickiTransferObjekat izvrsiSO() {
         try {
             Igra novaIgra = new Igra();
-      
-            novaIgra.setDomacinId(gto.korisnik.idKorisnik);
-            novaIgra.setPoeniDomacin(0);
-            novaIgra.setPoeniGost(0);
-
+            novaIgra = (Igra)gto.gdo;
+  
             novaIgra.setStatus(Igra.StatusIgre.CREATED);
 
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -50,6 +46,8 @@ public class ZapocniIgru extends OpsteIzvrsenjeSO {
                 gto.setSignal(false);
                 return gto;
             }
+         
+            
             gto.setSignal(true);
             return gto;
         } catch (Exception e) {

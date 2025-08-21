@@ -24,9 +24,8 @@ public class GenerickiTransferObjekat implements Serializable {
     public boolean signal;
     public String nazivOperacije;
     public int currentRecord = -1;
-    public Korisnik korisnik;
+    //ublic Korisnik korisnik;
     public int brojPoena;
-    public ArrayList<Igra> igre = new ArrayList<Igra>();
 
     public int getBrojPoena() {
         return brojPoena;
@@ -35,6 +34,7 @@ public class GenerickiTransferObjekat implements Serializable {
     public void setBrojPoena(int brojPoena) {
         this.brojPoena = brojPoena;
     }
+    public ArrayList<Igra> igre = new ArrayList<Igra>();
 
     public ArrayList<Igra> getIgre() {
         return igre;
@@ -44,13 +44,13 @@ public class GenerickiTransferObjekat implements Serializable {
         this.igre = igre;
     }
 
-    public Korisnik getKorisnik() {
+   /* public Korisnik getKorisnik() {
         return korisnik;
     }
 
     public void setKorisnik(Korisnik korisnik) {
         this.korisnik = korisnik;
-    }
+    }*/
 
     public void setDK(GeneralDObject gdo) {
         this.gdo = gdo;

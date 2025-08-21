@@ -65,12 +65,16 @@ public class BrokerBazePodatakaImpl extends BrokerBazePodataka {
 
     @Override
     public boolean updateRecord(GeneralDObject odo, GeneralDObject odoold) {
+               
+
         String upit = "UPDATE " + odo.getClassName() + " SET " + odo.setAtrValue() + " WHERE " + odoold.getWhereCondition();
+         System.out.println(upit);
         return executeUpdate(upit);
     }
 
     @Override
     public boolean updateRecord(GeneralDObject odo) {
+        
         String upit = "UPDATE " + odo.getClassName() + " SET " + odo.setAtrValue() + " WHERE " + odo.getWhereCondition();
         System.out.println(upit);
         return executeUpdate(upit);
@@ -222,8 +226,6 @@ public class BrokerBazePodatakaImpl extends BrokerBazePodataka {
                 + "    i.id, \n"
                 + "    i.domacin_id, \n"
                 + "    i.gost_id, \n"
-                + "    i.poeni_Domacin, \n"
-                + "    i.poeni_Gost, \n"
                 + "    i.status, \n"
                 + "    i.created_at, \n"
                 + "    i.updated_at, \n"

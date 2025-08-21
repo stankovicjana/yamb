@@ -39,14 +39,9 @@ public class GenerickiKontrolerServer {
 
     //static List<Klijent> lkl = new ArrayList<>();
     public static List<Korisnik> ulogovaniKlijenti = new ArrayList<>();
-    static boolean igrac1Spreman = false;
-    static boolean igrac2Spreman = false;
-    static boolean igraPokrenuta = false;
     GeneralDObject gdo;
     static int brojKlijenta;
     private static final int PORT = 8189;
-    private static final Set<ObjectOutputStream> klijenti = ConcurrentHashMap.newKeySet();
-    private static final CopyOnWriteArrayList<ObjectOutputStream> klijentskiTokovi = new CopyOnWriteArrayList<>();
 
     public GenerickiKontrolerServer() {
     }
@@ -87,7 +82,6 @@ public class GenerickiKontrolerServer {
                     System.out.println("Usao je u while i objekat je: " + (obj == null ? "null" : "not null"));
                     if (obj instanceof GenerickiTransferObjekat) {
                         tok = (GenerickiTransferObjekat) obj;
-                        System.out.println(tok.nazivOperacije);
                         switch (tok.nazivOperacije) {
                             case "prijaviKorisnika":
                                 prijavaDK(tok);
@@ -111,7 +105,7 @@ public class GenerickiKontrolerServer {
                                 pridruziSe(tok);
                                 break;
                             case "sacuvajIgru":
-                                pridruziSe(tok);
+                                sacuvajIgru(tok);
                                 break;
                             default:
                                 // prosledi poruku protivniku
@@ -133,13 +127,7 @@ public class GenerickiKontrolerServer {
         int brojKlijenta;
 
         private GenerickiTransferObjekat prijavaDK(GenerickiTransferObjekat gto) {
-            System.out.println("Usao u prijavaDK");
             new PrijavaDK().prijavaKorisnika(gto);
-            if (gto.getSignal()) {
-                // Pamti klijenta samo ako nije već u listi
-                GenerickiKontrolerServer.ulogovaniKlijenti.add(gto.korisnik);
-                System.out.println("Ulogovani klijent broj: " + GenerickiKontrolerServer.ulogovaniKlijenti.size());
-            }
             return gto;
         }
 
@@ -163,11 +151,6 @@ public class GenerickiKontrolerServer {
             return gto;
         }
 
-        private GenerickiTransferObjekat zavrsiPotez(GenerickiTransferObjekat gto) {
-            new ZavrsiPotez().zavrsiPotez(gto);
-            return gto;
-        }
-
         private GenerickiTransferObjekat osveziListu(GenerickiTransferObjekat gto) {
             new OsveziListu().osveziListu(gto);
             return gto;
@@ -177,6 +160,7 @@ public class GenerickiKontrolerServer {
             new PridruziSe().pridruziSe(gto);
             return gto;
         }
+
         private GenerickiTransferObjekat sacuvajIgru(GenerickiTransferObjekat gto) {
             new SacuvajIgru().sacuvajIgru(gto);
             return gto;

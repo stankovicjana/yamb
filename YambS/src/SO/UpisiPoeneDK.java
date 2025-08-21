@@ -4,8 +4,8 @@
  */
 package SO;
 
+import DomenskiObjekat.Igra;
 import DomenskiObjekat.Korisnik;
-import DomenskiObjekat.Partija;
 import TransferObjekat.GenerickiTransferObjekat;
 import java.util.HashMap;
 import java.util.List;
@@ -33,7 +33,7 @@ public class UpisiPoeneDK extends OpsteIzvrsenjeSO {
         return s;*/
         try {
             // Pretpostavljamo da je u gto već setovan objekat tipa Partija
-            Partija novaPartija = (Partija) gto.getDK();
+            Igra novaPartija = (Igra) gto.getDK();
 
             // 1. Ubacivanje nove partije
             boolean partijaInsertovana = bbp.insertRecord(novaPartija);

@@ -6,6 +6,7 @@
 package SO;
 
 import DomenskiObjekat.Igra;
+import DomenskiObjekat.Korisnik;
 import TransferObjekat.GenerickiTransferObjekat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -47,7 +48,7 @@ public class SacuvajIgru extends OpsteIzvrsenjeSO {
             }
             gto.setSignal(true);
             return gto;*/
-            boolean s = bbp.updateRecord(gto.getDK());
+            boolean s = bbp.updateRecord((Korisnik)gto.gdo);
             gto.setSignal(s);
             return gto;
         } catch (Exception e) {

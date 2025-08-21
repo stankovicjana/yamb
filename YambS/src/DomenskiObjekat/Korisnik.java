@@ -8,6 +8,8 @@ import java.io.Serializable;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 
 /**
  *
@@ -17,21 +19,30 @@ public class Korisnik extends GeneralDObject implements Serializable {
 
     private static final long serialVersionUID = 6529685098267757690L;//jer je vise puta kreirana ova klasa
 
-    public Partija getPartija() {
-        return partija;
-    }
-
-    public void setPartija(Partija partija) {
-        this.partija = partija;
-    }
-
     public Long idKorisnik;
     String korisnickoIme;
     String sifra;
     String ime;
     String prezime;
-    int brojPoena;
-    Partija partija;
+    public int brojPoena;
+    private java.util.Date datum;  // DB: DATE
+    private int statusIndex;
+
+    public Date getDatum() {
+        return datum;
+    }
+
+    public void setDatum(Date datum) {
+        this.datum = datum;
+    }
+
+    public int getStatusIndex() {
+        return statusIndex;
+    }
+
+    public void setStatusIndex(int statusIndex) {
+        this.statusIndex = statusIndex;
+    }
 
     public Korisnik() {
         this.idKorisnik = 0L;
@@ -39,7 +50,7 @@ public class Korisnik extends GeneralDObject implements Serializable {
         this.sifra = "";
         this.ime = "";
         this.prezime = "";
-        brojPoena = 0;
+        this.brojPoena = 0;
 //    
     }
 
