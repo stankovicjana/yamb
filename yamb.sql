@@ -1,0 +1,217 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Aug 22, 2025 at 02:07 PM
+-- Server version: 8.0.42
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `yamb`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `igra`
+--
+
+CREATE TABLE `igra` (
+  `id` int NOT NULL,
+  `domacin_id` int NOT NULL,
+  `gost_id` int DEFAULT NULL,
+  `status` enum('CREATED','STARTED','FINISHED','CANCELLED') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'CREATED',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `igra`
+--
+
+INSERT INTO `igra` (`id`, `domacin_id`, `gost_id`, `status`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, 'STARTED', '2025-08-10 21:04:58', '2025-08-10 21:05:04'),
+(2, 1, 2, 'STARTED', '2025-08-10 21:05:28', '2025-08-10 21:31:31'),
+(3, 1, 2, 'STARTED', '2025-08-10 21:05:50', '2025-08-21 16:12:36'),
+(4, 1, NULL, 'CREATED', '2025-08-10 21:05:56', '2025-08-10 21:05:56'),
+(5, 1, 32, 'STARTED', '2025-08-10 21:05:59', '2025-08-19 23:01:13'),
+(6, 1, 2, 'STARTED', '2025-08-10 21:06:00', '2025-08-14 22:36:52'),
+(7, 1, 1, 'STARTED', '2025-08-10 21:06:01', '2025-08-10 21:06:21'),
+(8, 1, 2, 'STARTED', '2025-08-10 21:06:24', '2025-08-13 18:49:33'),
+(9, 1, NULL, 'CREATED', '2025-08-10 21:06:25', '2025-08-10 21:06:25'),
+(10, 1, 2, 'STARTED', '2025-08-10 21:06:26', '2025-08-19 22:28:48'),
+(11, 1, 1, 'STARTED', '2025-08-10 21:06:26', '2025-08-10 21:08:25'),
+(12, 1, NULL, 'CREATED', '2025-08-10 21:06:26', '2025-08-10 21:06:26'),
+(13, 1, NULL, 'CREATED', '2025-08-10 21:08:20', '2025-08-10 21:08:20'),
+(14, 1, NULL, 'CREATED', '2025-08-10 21:08:30', '2025-08-10 21:08:30'),
+(15, 1, NULL, 'CREATED', '2025-08-10 21:08:37', '2025-08-10 21:08:37'),
+(16, 1, NULL, 'CREATED', '2025-08-10 21:30:21', '2025-08-10 21:30:21'),
+(17, 1, NULL, 'CREATED', '2025-08-11 19:13:10', '2025-08-11 19:13:10'),
+(18, 1, NULL, 'CREATED', '2025-08-11 19:41:39', '2025-08-11 19:41:39'),
+(19, 1, NULL, 'CREATED', '2025-08-11 19:42:51', '2025-08-11 19:42:51'),
+(20, 1, NULL, 'CREATED', '2025-08-11 19:47:15', '2025-08-11 19:47:15'),
+(21, 1, NULL, 'CREATED', '2025-08-11 19:56:14', '2025-08-11 19:56:14'),
+(22, 1, NULL, 'CREATED', '2025-08-11 19:58:18', '2025-08-11 19:58:18'),
+(23, 1, NULL, 'CREATED', '2025-08-11 20:08:42', '2025-08-11 20:08:42'),
+(24, 1, NULL, 'CREATED', '2025-08-11 20:12:01', '2025-08-11 20:12:01'),
+(25, 1, NULL, 'CREATED', '2025-08-11 20:21:36', '2025-08-11 20:21:36'),
+(26, 1, NULL, 'CREATED', '2025-08-11 20:22:00', '2025-08-11 20:22:00'),
+(27, 1, NULL, 'CREATED', '2025-08-11 20:27:12', '2025-08-11 20:27:12'),
+(28, 1, NULL, 'CREATED', '2025-08-11 20:28:17', '2025-08-11 20:28:17'),
+(29, 1, NULL, 'CREATED', '2025-08-11 20:28:42', '2025-08-11 20:28:42'),
+(30, 1, NULL, 'CREATED', '2025-08-11 20:29:11', '2025-08-11 20:29:11'),
+(31, 1, NULL, 'CREATED', '2025-08-11 20:29:43', '2025-08-11 20:29:43'),
+(32, 1, NULL, 'CREATED', '2025-08-11 21:13:25', '2025-08-11 21:13:25'),
+(33, 1, NULL, 'CREATED', '2025-08-13 18:45:25', '2025-08-13 18:45:25'),
+(34, 1, NULL, 'CREATED', '2025-08-13 18:53:05', '2025-08-13 18:53:05'),
+(35, 1, NULL, 'CREATED', '2025-08-13 18:53:52', '2025-08-13 18:53:52'),
+(36, 1, NULL, 'CREATED', '2025-08-14 19:35:33', '2025-08-14 19:35:33'),
+(37, 1, 2, 'STARTED', '2025-08-14 19:36:33', '2025-08-14 19:46:40'),
+(38, 1, NULL, 'CREATED', '2025-08-14 19:44:10', '2025-08-14 19:44:10'),
+(39, 1, NULL, 'CREATED', '2025-08-14 19:44:59', '2025-08-14 19:44:59'),
+(40, 1, NULL, 'CREATED', '2025-08-14 19:45:49', '2025-08-14 19:45:49'),
+(41, 1, NULL, 'CREATED', '2025-08-14 19:48:40', '2025-08-14 19:48:40'),
+(42, 1, NULL, 'CREATED', '2025-08-14 19:49:26', '2025-08-14 19:49:26'),
+(43, 1, NULL, 'CREATED', '2025-08-14 19:50:35', '2025-08-14 19:50:35'),
+(44, 1, NULL, 'CREATED', '2025-08-14 20:05:01', '2025-08-14 20:05:01'),
+(45, 1, NULL, 'CREATED', '2025-08-14 20:33:57', '2025-08-14 20:33:57'),
+(46, 1, NULL, 'CREATED', '2025-08-14 20:35:20', '2025-08-14 20:35:20'),
+(47, 1, NULL, 'CREATED', '2025-08-14 20:36:48', '2025-08-14 20:36:48'),
+(48, 1, NULL, 'CREATED', '2025-08-14 20:39:19', '2025-08-14 20:39:19'),
+(49, 1, NULL, 'CREATED', '2025-08-14 20:41:11', '2025-08-14 20:41:11'),
+(50, 1, NULL, 'CREATED', '2025-08-14 20:43:07', '2025-08-14 20:43:07'),
+(51, 1, NULL, 'CREATED', '2025-08-14 20:45:42', '2025-08-14 20:45:42'),
+(52, 1, NULL, 'CREATED', '2025-08-14 20:47:47', '2025-08-14 20:47:47'),
+(53, 1, NULL, 'CREATED', '2025-08-14 20:48:36', '2025-08-14 20:48:36'),
+(54, 1, NULL, 'CREATED', '2025-08-14 20:52:43', '2025-08-14 20:52:43'),
+(55, 1, NULL, 'CREATED', '2025-08-14 20:54:40', '2025-08-14 20:54:40'),
+(56, 1, NULL, 'CREATED', '2025-08-14 20:57:14', '2025-08-14 20:57:14'),
+(57, 1, NULL, 'CREATED', '2025-08-14 20:58:23', '2025-08-14 20:58:23'),
+(58, 1, NULL, 'CREATED', '2025-08-14 20:59:00', '2025-08-14 20:59:00'),
+(59, 1, NULL, 'CREATED', '2025-08-14 20:59:48', '2025-08-14 20:59:48'),
+(60, 1, NULL, 'CREATED', '2025-08-14 21:02:13', '2025-08-14 21:02:13'),
+(61, 1, NULL, 'CREATED', '2025-08-14 21:13:18', '2025-08-14 21:13:18'),
+(62, 1, NULL, 'CREATED', '2025-08-14 21:15:26', '2025-08-14 21:15:26'),
+(63, 1, NULL, 'CREATED', '2025-08-14 21:15:52', '2025-08-14 21:15:52'),
+(64, 1, NULL, 'CREATED', '2025-08-14 21:19:59', '2025-08-14 21:19:59'),
+(65, 1, NULL, 'CREATED', '2025-08-14 21:21:44', '2025-08-14 21:21:44'),
+(66, 1, NULL, 'CREATED', '2025-08-14 21:24:39', '2025-08-14 21:24:39'),
+(67, 1, NULL, 'CREATED', '2025-08-14 21:27:44', '2025-08-14 21:27:44'),
+(68, 1, NULL, 'CREATED', '2025-08-14 21:31:12', '2025-08-14 21:31:12'),
+(69, 1, NULL, 'CREATED', '2025-08-14 21:40:47', '2025-08-14 21:40:47'),
+(70, 1, NULL, 'CREATED', '2025-08-14 21:41:55', '2025-08-14 21:41:55'),
+(71, 1, NULL, 'CREATED', '2025-08-14 21:42:50', '2025-08-14 21:42:50'),
+(72, 1, NULL, 'CREATED', '2025-08-14 21:43:32', '2025-08-14 21:43:32'),
+(73, 1, NULL, 'CREATED', '2025-08-14 21:46:59', '2025-08-14 21:46:59'),
+(74, 1, NULL, 'CREATED', '2025-08-14 21:53:37', '2025-08-14 21:53:37'),
+(75, 1, NULL, 'CREATED', '2025-08-14 21:55:10', '2025-08-14 21:55:10'),
+(76, 1, NULL, 'CREATED', '2025-08-14 21:57:37', '2025-08-14 21:57:37'),
+(77, 1, NULL, 'CREATED', '2025-08-14 21:58:31', '2025-08-14 21:58:31'),
+(78, 1, NULL, 'CREATED', '2025-08-14 22:00:25', '2025-08-14 22:00:25'),
+(79, 1, NULL, 'CREATED', '2025-08-14 22:03:47', '2025-08-14 22:03:47'),
+(80, 1, NULL, 'CREATED', '2025-08-14 22:05:47', '2025-08-14 22:05:47'),
+(81, 1, NULL, 'CREATED', '2025-08-14 22:08:47', '2025-08-14 22:08:47'),
+(82, 1, NULL, 'CREATED', '2025-08-14 22:12:08', '2025-08-14 22:12:08'),
+(83, 1, NULL, 'CREATED', '2025-08-14 22:12:52', '2025-08-14 22:12:52'),
+(84, 1, NULL, 'CREATED', '2025-08-14 22:14:29', '2025-08-14 22:14:29'),
+(85, 1, NULL, 'CREATED', '2025-08-14 22:16:20', '2025-08-14 22:16:20'),
+(86, 1, NULL, 'CREATED', '2025-08-14 22:21:17', '2025-08-14 22:21:17'),
+(87, 1, NULL, 'CREATED', '2025-08-14 22:36:11', '2025-08-14 22:36:11'),
+(88, 25, 2, 'STARTED', '2025-08-19 21:45:01', '2025-08-19 21:46:13'),
+(89, 31, NULL, 'CREATED', '2025-08-19 22:29:57', '2025-08-19 22:29:57'),
+(90, 32, NULL, 'CREATED', '2025-08-19 23:01:33', '2025-08-19 23:01:33'),
+(91, 2, NULL, 'CREATED', '2025-08-21 12:00:19', '2025-08-21 12:00:19'),
+(92, 2, NULL, 'CREATED', '2025-08-21 16:07:53', '2025-08-21 16:07:53'),
+(93, 2, NULL, 'CREATED', '2025-08-21 16:09:33', '2025-08-21 16:09:33'),
+(94, 2, NULL, 'CREATED', '2025-08-21 16:10:02', '2025-08-21 16:10:02');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `korisnik`
+--
+
+CREATE TABLE `korisnik` (
+  `idKorisnik` int NOT NULL,
+  `korisnickoIme` varchar(100) DEFAULT NULL,
+  `sifra` varchar(100) DEFAULT NULL,
+  `ime` varchar(100) DEFAULT NULL,
+  `prezime` varchar(100) DEFAULT NULL,
+  `brojPoena` int DEFAULT NULL,
+  `datum` date DEFAULT NULL,
+  `statusIndex` int NOT NULL DEFAULT '0'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `korisnik`
+--
+
+INSERT INTO `korisnik` (`idKorisnik`, `korisnickoIme`, `sifra`, `ime`, `prezime`, `brojPoena`, `datum`, `statusIndex`) VALUES
+(1, 'dana', 'dana', 'dana', 'milosevic', 6, NULL, 0),
+(2, 'jana', 'jana', 'jana', 'stankovic', 5, NULL, 0),
+(25, 'cascsa', 'as', 'dxa', 'xaxa', 4, NULL, 0),
+(31, 'ha', 'ha', 'ha', 'ha', 12, NULL, 1),
+(32, 'kiki', 'kiki', 'kiki', 'kiki', 10, NULL, 1);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `igra`
+--
+ALTER TABLE `igra`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ix_status_created` (`status`,`created_at`),
+  ADD KEY `fk_igra_domacin_fk` (`domacin_id`),
+  ADD KEY `fk_igra_gost_fk` (`gost_id`);
+
+--
+-- Indexes for table `korisnik`
+--
+ALTER TABLE `korisnik`
+  ADD PRIMARY KEY (`idKorisnik`),
+  ADD KEY `idKorisnik` (`idKorisnik`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `igra`
+--
+ALTER TABLE `igra`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=95;
+
+--
+-- AUTO_INCREMENT for table `korisnik`
+--
+ALTER TABLE `korisnik`
+  MODIFY `idKorisnik` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `igra`
+--
+ALTER TABLE `igra`
+  ADD CONSTRAINT `fk_igra_domacin_fk` FOREIGN KEY (`domacin_id`) REFERENCES `korisnik` (`idKorisnik`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_igra_gost_fk` FOREIGN KEY (`gost_id`) REFERENCES `korisnik` (`idKorisnik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
